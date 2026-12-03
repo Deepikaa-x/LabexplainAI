@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LabExplain AI — Understand Your Lab Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<!-- OCR stack (client-side, no credentials): PDF.js + Tesseract.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">LX</span>
+      <span class="brand-name">LabExplain <em>AI</em></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#how-it-works" id="nav-how">How It Works</a>
+      <a href="#upload">Upload</a>
+      <a href="#results" id="nav-results">Review</a>
+      <a href="#dashboard" id="nav-dash">Dashboard</a>
+      <a href="#summary" id="nav-summary">Summary</a>
+      <select class="lang-select" id="langSelect" aria-label="Language">
+        <option value="en" selected>English</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="te">తెలుగు</option>
+        <option value="hi">हिंदी</option>
+      </select>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="pill">Real OCR · Multilingual · Educational</span>
+      <h1>Your lab results, <span class="accent">read, explained and summarized</span></h1>
+      <p class="lede">
+        Upload a lab report (PDF or photo). LabExplain AI reads it with on-device OCR,
+        lets you verify every extracted value, then explains each test in plain language
+        and builds a complete overall summary.
+      </p>
+      <div class="hero-actions">
+        <a href="#upload" class="btn btn-primary">Upload a Report</a>
+        <a href="#how-it-works" class="btn btn-outline">How It Works</a>
+      </div>
+      <ul class="hero-points">
+        <li>PDF (text &amp; scanned), JPG and PNG — real OCR</li>
+        <li>Review and correct every extracted value</li>
+        <li>Plain-language explanations and full summary</li>
+        <li>Runs entirely in your browser — nothing is uploaded</li>
+      </ul>
+    </div>
+    <div class="hero-card">
+      <div class="mock-report">
+        <div class="mock-head">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <strong>Extracted Panel — Example</strong>
+        </div>
+        <table class="mock-table">
+          <thead><tr><th>Test</th><th>Value</th><th>Flag</th></tr></thead>
+          <tbody>
+            <tr><td>Glucose</td><td>96 mg/dL</td><td class="ok">Normal</td></tr>
+            <tr><td>Hemoglobin</td><td>10.8 g/dL</td><td class="low">Low</td></tr>
+            <tr><td>TSH</td><td>2.1 mIU/L</td><td class="ok">Normal</td></tr>
+            <tr><td>Vitamin D</td><td>18 ng/mL</td><td class="low">Low</td></tr>
+          </tbody>
+        </table>
+        <div class="mock-note">Explainable and educational — never a diagnosis.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="strip-inner">
+    <div class="strip-item"><strong>Private by design</strong><span>OCR runs in your browser; no server, no API keys</span></div>
+    <div class="strip-item"><strong>Multilingual</strong><span>English · ಕನ್ನಡ · తెలుగు · हिंदी</span></div>
+    <div class="strip-item"><strong>Educational</strong><span>Explanations and questions, not diagnoses</span></div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section" id="how-it-works">
+  <div class="section-head">
+    <h2>How It Works</h2>
+    <p>From a scanned page to a complete, readable summary.</p>
+  </div>
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h3>Upload &amp; Read</h3>
+      <p>PDF text layers are read directly; scanned PDFs and photos go through real OCR (Tesseract). Progress and confidence are shown while it works.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h3>Review</h3>
+      <p>Every extracted test appears in a table with a confidence indicator. Correct any misread value, unit or range before analysis — nothing is invented for you.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h3>Understand</h3>
+      <p>A dashboard explains each test — value versus range, why the test exists, and what the result means — plus a complete overall summary and doctor questions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UPLOAD ============ -->
+<section class="section section-alt" id="upload">
+  <div class="section-head">
+    <h2>Upload Your Report</h2>
+    <p>PDF (text or scanned), JPG, PNG · up to 10 MB · validated by file signature, not just the extension.</p>
+  </div>
+  <div class="upload-zone" id="dropZone">
+    <div class="upload-icon">🧾</div>
+    <p class="upload-title">Drag &amp; drop your lab report here</p>
+    <p class="upload-sub">or</p>
+    <label class="btn btn-primary" for="fileInput">Choose File</label>
+    <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" hidden />
+    <p class="upload-hint">Your file is processed only inside this browser tab. Nothing is sent to any server.</p>
+  </div>
+  <div class="sample-picker">
+    <p>Offline demo? Load a labelled synthetic sample (no OCR):</p>
+    <div class="sample-buttons">
+      <button class="btn btn-outline" type="button" data-sample="cbc">Complete Blood Count</button>
+      <button class="btn btn-outline" type="button" data-sample="metabolic">Metabolic Panel</button>
+      <button class="btn btn-outline" type="button" data-sample="thyroid">Thyroid Panel</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEW (EXTRACTED RESULTS) ============ -->
+<section class="section" id="results" hidden>
+  <div class="section-head">
+    <h2 id="rev-title">Review Extracted Results</h2>
+    <p id="rev-sub">Check every row against your report, fix anything the OCR misread, then confirm.</p>
+  </div>
+  <div class="file-banner" id="fileBanner"></div>
+  <div class="table-wrap">
+    <table class="results-table">
+      <thead>
+        <tr>
+          <th id="thTest">Test</th><th id="thResult">Result</th><th id="thUnit">Unit</th>
+          <th id="thRange">Reference Range</th><th id="thFlag">Flag</th><th id="thConf">Confidence</th>
+        </tr>
+      </thead>
+      <tbody id="resultsBody"></tbody>
+    </table>
+  </div>
+  <div class="results-actions">
+    <button class="btn btn-yellow" id="confirmAnalyze" type="button">Confirm &amp; Analyze</button>
+    <button class="btn btn-outline" id="addRow" type="button">+ Add a Test</button>
+    <button class="btn btn-ghost" id="resetResults" type="button">Reset</button>
+  </div>
+
+  <!-- Edit modal -->
+  <div class="modal-backdrop" id="editModal" hidden>
+    <form class="modal" id="editForm" novalidate autocomplete="off">
+      <h3 id="editTitle">Edit Test</h3>
+      <label>Test name <input id="editName" name="name" type="text" required /></label>
+      <label>Result value <input id="editValue" name="value" type="text" inputmode="decimal" required placeholder="e.g. 13.5" /></label>
+      <label>Unit <input id="editUnit" name="unit" type="text" placeholder="e.g. g/dL" /></label>
+      <label>Reference range (low – high) <input id="editRef" name="refRange" type="text" placeholder="e.g. 13 - 17" /></label>
+      <p class="form-error" id="editError" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="editCancel" type="button">Cancel</button>
+        <button class="btn btn-primary" id="editSave" type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section class="section section-alt" id="dashboard" hidden>
+  <div class="section-head">
+    <h2 id="dash-title">Health Dashboard</h2>
+    <p id="dashSub">Value vs reference range for every test. Expand a card for details.</p>
+  </div>
+  <p id="dashDate"></p>
+  <div class="dash-grid">
+    <div class="sum-card sum-total"><span class="sum-num" id="sumTotal">0</span><span id="label-total">Total tests</span></div>
+    <div class="sum-card sum-ok"><span class="sum-num" id="sumNormal">0</span><span id="label-in">In range</span></div>
+    <div class="sum-card sum-high"><span class="sum-num" id="sumHigh">0</span><span id="label-high">Above range</span></div>
+    <div class="sum-card sum-low"><span class="sum-num" id="sumLow">0</span><span id="label-low">Below range</span></div>
+  </div>
+  <div class="viz-row">
+    <div class="viz-card">
+      <div class="viz-title">Result distribution</div>
+      <div id="stackBar"></div>
+      <div class="legend">
+        <span><i style="background:var(--ok)"></i>In range</span>
+        <span><i style="background:var(--high)"></i>Above</span>
+        <span><i style="background:var(--low)"></i>Below</span>
+        <span><i style="background:#b9b3c9"></i>No range</span>
+      </div>
+    </div>
+    <div class="viz-card" style="text-align:center">
+      <div class="viz-title">Normal / high / low</div>
+      <div id="donut" data-center="0"></div>
+    </div>
+  </div>
+  <div class="viz-card findings-box" style="max-width:1100px;margin:0 auto">
+    <div class="viz-title" id="findings-title">Important findings</div>
+    <ul id="findList"></ul>
+  </div>
+  <div class="test-cards" id="testCards"></div>
+</section>
+
+<!-- ============ SUMMARY ============ -->
+<section class="section" id="summary" hidden>
+  <div class="section-head">
+    <h2 id="sum-heading">Overall Lab Report Summary</h2>
+    <p>Eight parts: overview, counts, findings, explanations, gaps, education and doctor questions.</p>
+  </div>
+  <div class="summary-box" id="summaryBox"></div>
+  <div class="results-actions">
+    <button class="btn btn-outline" id="printSummary" type="button">Print / Save as PDF</button>
+  </div>
+</section>
+
+<!-- ============ DISCLAIMER ============ -->
+<section class="disclaimer" id="disclaimer">
+  <div class="disclaimer-inner">
+    <h3 id="disclaimer-title">⚠ Medical Safety Disclaimer</h3>
+    <p>
+      <strong>LabExplain AI is an educational tool, not a medical device.</strong>
+      It does not diagnose, treat, cure or prevent any disease. OCR-based extraction can
+      misread values — always confirm the review table against your original report.
+      Explanations are general educational information and may be incomplete or inaccurate.
+      Always consult a qualified doctor or healthcare provider before making any decision
+      about your health, medication or treatment. In an emergency, contact your local
+      emergency services immediately.
+    </p>
+    <p class="fine">
+      OCR and analysis run entirely in your browser. Files and extracted data are never
+      uploaded, stored on a server, or shared with any third-party service.
+    </p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark">LX</span>
+      <span>LabExplain AI — educational use only.</span>
+    </div>
+    <div class="footer-links">
+      <a href="#disclaimer">Disclaimer</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#upload">Upload</a>
+    </div>
+  </div>
+</footer>
+
+<!-- OCR loader overlay -->
+<div class="loader-overlay" id="ocrLoader" hidden>
+  <div class="loader-card">
+    <div class="spinner"></div>
+    <div class="loader-pct" id="loaderPct">0%</div>
+    <div class="loader-stage" id="loaderStage">Preparing</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="extraction.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
